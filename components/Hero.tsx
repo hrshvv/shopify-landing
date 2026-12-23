@@ -20,21 +20,19 @@ export function Hero() {
     <section className="relative flex flex-col overflow-hidden bg-white pt-4 pb-0 sm:pt-5 lg:h-[calc(100vh-4.375rem)] lg:min-h-160 lg:pt-6">
       {/* Top Headline Row */}
       <div className="w-full shrink-0 px-4 sm:px-5 lg:px-6">
-        <h1 className="font-heading max-w-6xl text-[44px] font-[450] leading-[1.03] tracking-[-0.035em] text-[#0A0A0A] sm:text-[64px] lg:text-[80px] xl:text-[90px]">
-          Custom Shopify storefronts
+        <h1 className="font-heading max-w-6xl text-[48px] font-[450] leading-[1.02] tracking-[-0.035em] text-[#0A0A0A] sm:text-[68px] lg:text-[86px] xl:text-[96px]">
+          Your Shopify store,
           <br />
-          built on MakeMyShop
+           rebuilt in React.
         </h1>
       </div>
 
       {/* Asymmetric L-Shaped Cutout Stage */}
-      <div className="relative mt-5 flex w-full flex-1 flex-col sm:mt-6">
+      <div className="relative mt-5 flex w-full flex-1 flex-col px-4 sm:mt-6 sm:px-5 lg:px-6">
         {/* Left White Content Block */}
-        <div className="relative z-20 shrink-0 bg-white px-4 pt-1 pb-7 sm:px-5 sm:pb-9 lg:w-[450px] lg:pr-9 lg:pl-6 xl:w-121">
+        <div className="relative z-20 shrink-0 bg-white pt-1 pb-7 sm:pb-9 lg:w-[425px] lg:pr-9 xl:w-[455px]">
           <p className="text-[15px] leading-[1.55] text-zinc-700 sm:text-base">
-            MakeMyShop brings visual page building, real-time Shopify catalog
-            sync, and sub-second edge delivery together on one platform—without
-            touching theme code.
+            MakeMyShop turns your Shopify storefront into fast, flexible React components using simple JSON, so you can customise everything without starting over.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3.5">
@@ -67,7 +65,7 @@ export function Hero() {
         </div>
 
         {/* Full-Bleed Isometric 3D Canvas */}
-        <div className="relative h-90 w-full overflow-hidden border-t border-zinc-200/80 bg-zinc-50 sm:h-105 lg:absolute lg:inset-0 lg:h-auto">
+        <div className="relative h-90 w-full overflow-hidden border-t border-zinc-200/80 bg-zinc-50 sm:h-105 lg:absolute lg:inset-x-6 lg:inset-y-0 lg:h-auto lg:w-auto">
           <div
             style={{
               transformOrigin: "62% 52%",

@@ -83,7 +83,7 @@ export function HeroModuleDock({
   const { palette } = mode;
 
   return (
-    <div className="absolute bottom-5 left-4 z-30 flex flex-col items-start gap-2 sm:bottom-6 sm:left-5 lg:left-6">
+    <div className="absolute bottom-5 left-5 z-30 flex flex-col items-start gap-2 sm:bottom-6 sm:left-6">
       {/* Hover Badge (appears when hovering any icon, matching Baseten) */}
       <span
         style={{

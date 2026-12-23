@@ -14,6 +14,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth antialiased">
+      <head>
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+        />
+      </head>
       <body className="min-h-screen bg-white text-[#0A0A0A] font-sans selection:bg-emerald-100 selection:text-emerald-900">
         {children}
       </body>
