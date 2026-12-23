@@ -1,56 +1,94 @@
 "use client";
 
 import React, { useState } from "react";
-import { Logo } from "./Logo";
 
 const NAV_LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Why Stackstore", href: "#comparison" },
-  { label: "Live Demo", href: "#live-demo" },
+  { label: "Product", href: "#product", hasDropdown: true },
+  { label: "Templates", href: "#templates" },
+  { label: "Edge Speed", href: "#speed" },
+  { label: "Resources", href: "#resources", hasDropdown: true },
+  { label: "Showcase", href: "#showcase" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "Shopify App", href: "#shopify-app" },
 ];
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#EEEEEE] bg-white/95 backdrop-blur-md">
-      <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 lg:px-10 xl:px-14">
+    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm">
+      <div className="relative flex h-[70px] w-full items-center justify-between px-4 sm:px-5 lg:px-6">
+        {/* Left: Logo */}
         <a
           href="#"
-          aria-label="Stackstore home"
-          className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+          className="inline-flex items-center gap-2.5 text-[#0A0A0A] focus:outline-none"
         >
-          <Logo showBadge={true} />
+          {/* Geometric 3-block mark inspired by clean architectural SaaS marks */}
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect x="2" y="3" width="9" height="8" fill="#0A0A0A" />
+            <rect x="13" y="3" width="9" height="8" fill="#00D06C" />
+            <rect x="2" y="13" width="20" height="8" fill="#0A0A0A" />
+            <rect x="5" y="15.5" width="6" height="3" fill="#FFFFFF" />
+          </svg>
+          <span className="font-heading text-xl font-bold tracking-tight">
+            makemyshop
+          </span>
         </a>
 
-        {/* Centered Nav Links (Privy-style clean spacing) */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-8 md:flex"
-        >
-          {NAV_LINKS.map((link) => (
+        {/* Center: Nav Links */}
+        <nav className="hidden items-center gap-8 lg:absolute lg:left-1/2 lg:flex lg:-translate-x-1/2">
+          {NAV_LINKS.map((item) => (
             <a
-              key={link.href}
-              href={link.href}
-              className="text-sm font-medium text-[#010110]/75 transition-colors hover:text-[#010110]"
+              key={item.label}
+              href={item.href}
+              className="inline-flex items-center gap-1 text-[15px] font-medium text-[#18181B] transition-colors hover:text-[#00A854]"
             >
-              {link.label}
+              {item.label}
+              {item.hasDropdown && (
+                <svg
+                  width="10"
+                  height="10"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  className="text-zinc-400"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 4.5L6 7.5L9 4.5"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinecap="square"
+                  />
+                </svg>
+              )}
             </a>
           ))}
         </nav>
 
-        {/* Right Actions: Utility link + 100px Pill Button */}
-        <div className="hidden items-center gap-5 md:flex">
+        {/* Right: Docs + Log in + Get started */}
+        <div className="hidden items-center gap-3 md:flex">
           <a
-            href="#live-demo"
-            className="text-sm font-medium text-[#010110]/80 transition-colors hover:text-[#010110]"
+            href="#docs"
+            className="px-3 py-2 text-[15px] font-medium text-[#18181B] transition-colors hover:text-[#00A854]"
           >
-            Studio
+            Docs
+          </a>
+          <a
+            href="#login"
+            className="bg-[#F4F4F5] px-4.5 py-2.5 text-[15px] font-medium text-[#18181B] transition-colors hover:bg-[#E4E4E7]"
+          >
+            Log in
           </a>
           <a
             href="#get-started"
-            className="inline-flex items-center justify-center rounded-full border border-[#010110]/20 bg-white px-5 py-2 text-sm font-medium text-[#010110] transition-all hover:border-[#010110] hover:bg-slate-50"
+            className="bg-[#0A0A0A] px-4.5 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-[#27272A]"
           >
             Get started
           </a>
@@ -60,63 +98,55 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex items-center justify-center rounded-sm border border-[#EEEEEE] p-2 text-[#010110] transition-colors hover:bg-slate-50 md:hidden"
+          aria-label="Toggle navigation"
+          className="inline-flex h-9 w-9 items-center justify-center border border-zinc-200 text-zinc-900 lg:hidden"
         >
-          {mobileOpen ? (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M5 5L15 15M15 5L5 15"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            </svg>
-          ) : (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path
-                d="M3.5 5.5H16.5M3.5 10H16.5M3.5 14.5H16.5"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-              />
-            </svg>
-          )}
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            {mobileOpen ? (
+              <path d="M6 6L18 18M18 6L6 18" />
+            ) : (
+              <path d="M4 7H20M4 12H20M4 17H20" />
+            )}
+          </svg>
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Dropdown */}
       {mobileOpen && (
-        <div className="border-t border-[#EEEEEE] bg-white px-4 py-4 md:hidden">
-          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
-            {NAV_LINKS.map((link) => (
+        <div className="border-t border-zinc-200 bg-white px-5 py-4 lg:hidden">
+          <nav className="flex flex-col gap-3">
+            {NAV_LINKS.map((item) => (
               <a
-                key={link.href}
-                href={link.href}
+                key={item.label}
+                href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-[#010110]"
+                className="text-sm font-medium text-zinc-800 hover:text-[#00A854]"
               >
-                {link.label}
+                {item.label}
               </a>
             ))}
-            <div className="mt-2 flex flex-col gap-2.5 border-t border-[#EEEEEE] pt-3">
-              <a
-                href="#live-demo"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-full border border-slate-200 px-4 py-2.5 text-center text-sm font-medium text-[#010110] hover:bg-slate-50"
-              >
-                Try Live Demo
-              </a>
-              <a
-                href="#get-started"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-full bg-[#010110] px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-emerald-600"
-              >
-                Get started
-              </a>
-            </div>
           </nav>
+          <div className="mt-4 flex items-center gap-2.5 border-t border-zinc-100 pt-4">
+            <a
+              href="#login"
+              className="flex-1 bg-[#F4F4F5] px-4 py-2.5 text-center text-sm font-medium text-[#18181B]"
+            >
+              Log in
+            </a>
+            <a
+              href="#get-started"
+              className="flex-1 bg-[#0A0A0A] px-4 py-2.5 text-center text-sm font-medium text-white"
+            >
+              Get started
+            </a>
+          </div>
         </div>
       )}
     </header>
