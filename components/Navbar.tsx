@@ -17,7 +17,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-sm">
-      <div className="relative flex h-[70px] w-full items-center justify-between px-4 sm:px-5 lg:px-6">
+      <div className="relative flex h-17.5 w-full items-center justify-between px-4 sm:px-5 lg:px-6">
         {/* Left: Logo */}
         <a
           href="#"
@@ -94,11 +94,11 @@ export function Navbar() {
               Log in
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 -left-[5px] h-full w-[5px] origin-top-right -skew-y-45 bg-[#DCE2DC] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+                className="pointer-events-none absolute top-0 -left-1.25 h-full w-1.25 origin-top-right -skew-y-45 bg-[#DCE2DC] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-[5px] left-0 h-[5px] w-full origin-top-left -skew-x-45 bg-[#C5CEC5] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+                className="pointer-events-none absolute -bottom-1.25 left-0 h-1.25 w-full origin-top-left -skew-x-45 bg-[#C5CEC5] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
               />
             </span>
           </a>
@@ -110,11 +110,11 @@ export function Navbar() {
               Get started
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 -left-[5px] h-full w-[5px] origin-top-right -skew-y-45 bg-[#525552] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+                className="pointer-events-none absolute top-0 -left-1.25 h-full w-1.25 origin-top-right -skew-y-45 bg-[#525552] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-[5px] left-0 h-[5px] w-full origin-top-left -skew-x-45 bg-[#3A3D3A] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+                className="pointer-events-none absolute -bottom-1.25 left-0 h-1.25 w-full origin-top-left -skew-x-45 bg-[#3A3D3A] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
               />
             </span>
           </a>

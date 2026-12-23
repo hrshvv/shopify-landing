@@ -54,7 +54,7 @@ export function EditorialStatement() {
       className="w-full bg-white px-8 py-8 sm:px-12 sm:py-10 lg:px-16 lg:py-12"
     >
       <div className="w-full">
-        <p className="font-satoshi text-justify text-[28px] font-normal leading-[1.16] tracking-[-0.025em] text-[#0A0A0A] sm:text-[40px] lg:indent-[25%] lg:text-[48px] xl:text-[56px]">
+        <p className="font-satoshi text-justify text-[28px] font-normal leading-[1.16] tracking-tight text-[#0A0A0A] sm:text-[40px] lg:indent-[25%] lg:text-[48px] xl:text-[56px]">
           {WORDS.map((word, idx) => {
             const wordStart = (idx / totalWords) * 0.85;
             const wordProgress = Math.max(
