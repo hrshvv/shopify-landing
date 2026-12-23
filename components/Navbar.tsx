@@ -76,21 +76,47 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <a
             href="#docs"
-            className="px-3 py-2 text-[15px] font-medium text-[#18181B] transition-colors hover:text-[#00A854]"
+            className="group inline-flex items-center gap-1 px-3 py-2 text-[15px] font-medium text-[#18181B] transition-colors hover:text-[#0A0A0A]"
           >
-            Docs
+            <span>Docs</span>
+            <span
+              aria-hidden="true"
+              className="inline-block w-0 overflow-hidden text-[13px] opacity-0 transition-all duration-300 ease-out group-hover:w-3.5 group-hover:opacity-100"
+            >
+              ↗
+            </span>
           </a>
           <a
             href="#login"
-            className="bg-[#F4F4F5] px-4.5 py-2.5 text-[15px] font-medium text-[#18181B] transition-colors hover:bg-[#E4E4E7]"
+            className="group relative inline-block text-[15px] font-medium text-[#18181B]"
           >
-            Log in
+            <span className="relative z-10 block bg-[#F4F4F5] px-4.5 py-2.5 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:bg-[#E6EBE6]">
+              Log in
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 -left-[5px] h-full w-[5px] origin-top-right -skew-y-45 bg-[#DCE2DC] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-[5px] left-0 h-[5px] w-full origin-top-left -skew-x-45 bg-[#C5CEC5] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+              />
+            </span>
           </a>
           <a
             href="#get-started"
-            className="bg-[#0A0A0A] px-4.5 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-[#27272A]"
+            className="group relative inline-block text-[15px] font-medium text-white"
           >
-            Get started
+            <span className="relative z-10 block bg-[#0A0A0A] px-4.5 py-2.5 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:bg-[#1C1D1C]">
+              Get started
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute top-0 -left-[5px] h-full w-[5px] origin-top-right -skew-y-45 bg-[#525552] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+              />
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-[5px] left-0 h-[5px] w-full origin-top-left -skew-x-45 bg-[#3A3D3A] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+              />
+            </span>
           </a>
         </div>
 

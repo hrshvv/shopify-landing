@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import type { HeroMode } from "./hero-modes";
 
 interface HeroModuleDockProps {
@@ -69,50 +71,62 @@ const MUTED_ICON_STYLES = [
   { bg: "#C5B0DF", fg: "#EFE8FA" },
 ];
 
-/** Bottom-left 5-icon mode switcher dock with animated progress bar. */
+/** Bottom-left 5-icon mode switcher dock with hover label & animated progress bar. */
 export function HeroModuleDock({
   modes,
   activeIdx,
   onSelect,
 }: HeroModuleDockProps) {
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
   const mode = modes[activeIdx];
+  const hoveredMode = hoveredIdx !== null ? modes[hoveredIdx] : null;
   const { palette } = mode;
 
   return (
     <div className="absolute bottom-5 left-4 z-30 flex flex-col items-start gap-2 sm:bottom-6 sm:left-5 lg:left-6">
+      {/* Hover Badge (appears when hovering any icon, matching Baseten) */}
       <span
         style={{
-          backgroundColor: palette.badgeBg,
-          color: palette.badgeText,
+          color: hoveredMode ? hoveredMode.palette.badgeText : "#0A0A0A",
         }}
-        className="px-2.5 py-0.5 text-[11px] font-semibold tracking-wider uppercase transition-colors"
+        className={`bg-white px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase shadow-xs transition-all duration-150 ${
+          hoveredMode
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-1 opacity-0"
+        }`}
       >
-        {mode.badge}
+        {hoveredMode ? hoveredMode.badge : mode.badge}
       </span>
 
-      <div className="relative overflow-hidden bg-white px-3.5 py-2.5 shadow-xs">
+      <div
+        onMouseLeave={() => setHoveredIdx(null)}
+        className="relative overflow-hidden bg-white px-3.5 py-2.5 shadow-xs"
+      >
         <div className="flex items-center gap-3">
           {modes.map((item, idx) => {
-            const isActive = idx === activeIdx;
+            const isHighlighted = idx === activeIdx || idx === hoveredIdx;
             const muted = MUTED_ICON_STYLES[idx];
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onSelect(idx)}
+                onMouseEnter={() => setHoveredIdx(idx)}
+                onFocus={() => setHoveredIdx(idx)}
+                onBlur={() => setHoveredIdx(null)}
                 title={item.label}
                 aria-label={item.label}
                 style={{
-                  backgroundColor: isActive
+                  backgroundColor: isHighlighted
                     ? item.palette.dockTint
                     : "transparent",
                 }}
-                className="flex h-9 w-9 items-center justify-center transition-transform hover:scale-105"
+                className="flex h-9 w-9 cursor-pointer items-center justify-center transition-all duration-150 hover:scale-105"
               >
                 <DockIcon
                   index={idx}
-                  bg={isActive ? item.palette.inkDark : muted.bg}
-                  fg={isActive ? item.palette.topStart : muted.fg}
+                  bg={isHighlighted ? item.palette.inkDark : muted.bg}
+                  fg={isHighlighted ? item.palette.topStart : muted.fg}
                 />
               </button>
             );
