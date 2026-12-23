@@ -58,3 +58,18 @@ h4,
   transform-origin: left center;
   animation: dockProgress 4.8s linear forwards;
 }
+
+@keyframes codeFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-code-in {
+  animation: codeFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}

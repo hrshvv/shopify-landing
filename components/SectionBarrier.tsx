@@ -9,7 +9,7 @@ export function SectionBarrier({ flip = false }: SectionBarrierProps) {
   return (
     <div
       aria-hidden="true"
-      className={`w-full bg-white ${flip ? "pb-6 sm:pb-8" : "pt-6 sm:pt-8"}`}
+      className={`w-full bg-white ${flip ? "pb-2 sm:pb-3" : "pt-6 sm:pt-8"}`}
     >
       <div
         className={`relative h-20 w-full overflow-hidden sm:h-24 ${
