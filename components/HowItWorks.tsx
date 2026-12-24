@@ -52,8 +52,9 @@ export function HowItWorks() {
             <span>Get Started</span>
           </span>
 
-          <h2 className="font-heading mt-6 max-w-lg text-[34px] font-[450] leading-[1.08] tracking-tight text-[#0A0A0A] sm:text-[42px] lg:text-[46px]">
-            How to rebuild your Shopify store on MakeMyShop.
+          <h2 className="font-heading mt-6 max-w-2xl text-[36px] font-[450] leading-[1.08] tracking-tight text-[#0A0A0A] sm:text-[44px] lg:text-[48px] xl:text-[52px]">
+            How to rebuild your Shopify <br className="hidden lg:inline" />
+            store on MakeMyShop.
           </h2>
 
           <StepList

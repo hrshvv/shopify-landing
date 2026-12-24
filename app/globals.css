@@ -11,12 +11,14 @@
 
 html {
   color-scheme: light;
+  overflow-x: clip;
 }
 
 body {
   background-color: #ffffff;
   color: #0a0a0a;
   font-family: var(--font-sans);
+  overflow-x: clip;
 }
 
 h1,

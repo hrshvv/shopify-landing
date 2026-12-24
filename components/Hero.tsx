@@ -52,7 +52,7 @@ export function Hero() {
 
             <a
               href="#live-demo"
-              className="group inline-flex min-w-47 items-center justify-between gap-4 border border-zinc-200 bg-white px-5.5 py-3.5 text-[15px] font-medium text-[#0A0A0A] transition-colors hover:border-[#0A0A0A] hover:bg-zinc-50"
+              className="group inline-flex min-w-47 items-center justify-between gap-4 border border-[#00A854] bg-white px-5.5 py-3.5 text-[15px] font-medium text-[#0A0A0A] transition-colors hover:border-[#008F47] hover:bg-[#00A854]/5"
             >
               <span>Try live demo</span>
               <span

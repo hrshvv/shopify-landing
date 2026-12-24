@@ -10,8 +10,8 @@ export function MarginDots({ side }: MarginDotsProps) {
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute inset-y-0 ${
-        side === "left" ? "left-0" : "right-0"
-      } z-60 w-3 opacity-55 sm:w-3.5 lg:w-4`}
+        side === "left" ? "left-0" : "right-0 -scale-x-100"
+      } z-60 w-3 opacity-55 sm:w-4`}
     >
       <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
         <defs>

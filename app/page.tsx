@@ -4,12 +4,13 @@ import { SectionBarrier } from "@/components/SectionBarrier";
 import { EditorialStatement } from "@/components/EditorialStatement";
 import { HowItWorks } from "@/components/HowItWorks";
 import { FaqSection } from "@/components/FaqSection";
+import { FinalCta } from "@/components/FinalCta";
 import { Footer } from "@/components/Footer";
 import { MarginDots } from "@/components/layout/MarginDots";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-white text-[#0A0A0A]">
+    <div className="relative min-h-screen overflow-x-clip bg-white text-[#0A0A0A]">
       <MarginDots side="left" />
       <MarginDots side="right" />
 
@@ -23,6 +24,7 @@ export default function Home() {
         <SectionBarrier flip />
         <FaqSection />
         <SectionBarrier />
+        <FinalCta />
       </main>
       <Footer />
     </div>
