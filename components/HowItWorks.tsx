@@ -45,7 +45,7 @@ export function HowItWorks() {
     >
       <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-6">
-          <span className="inline-flex items-center gap-2 bg-[#0A0A0A] px-3 py-1 font-mono text-[11px] font-medium tracking-widest text-white uppercase">
+          <span className="inline-flex items-center gap-2 bg-[#00A854] px-3 py-1 font-mono text-[11px] font-semibold tracking-widest text-[#0A0A0A] uppercase">
             <span aria-hidden="true" className="text-[10px] tracking-tight">
               ::
             </span>

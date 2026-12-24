@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { SectionBarrier } from "@/components/SectionBarrier";
 import { EditorialStatement } from "@/components/EditorialStatement";
 import { HowItWorks } from "@/components/HowItWorks";
+import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { MarginDots } from "@/components/layout/MarginDots";
 
@@ -20,6 +21,8 @@ export default function Home() {
         <SectionBarrier flip />
         <HowItWorks />
         <SectionBarrier flip />
+        <FaqSection />
+        <SectionBarrier />
       </main>
       <Footer />
     </div>

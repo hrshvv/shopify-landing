@@ -39,7 +39,7 @@ export function Hero() {
           <div className="mt-6 flex flex-wrap items-center gap-3.5">
             <a
               href="#get-started"
-              className="group inline-flex min-w-44 items-center justify-between gap-4 bg-[#0A0A0A] px-5.5 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[#00A854]"
+              className="group inline-flex min-w-44 items-center justify-between gap-4 bg-[#0A0A0A] px-5.5 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-[#00A854] hover:text-[#0A0A0A]"
             >
               <span>Start building</span>
               <span

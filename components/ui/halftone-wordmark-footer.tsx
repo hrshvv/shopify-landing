@@ -56,6 +56,10 @@ export interface HalftoneWordmarkFooterProps {
   radius?: number
   /** How much of the word's cap height hangs below the bottom edge, 0–0.6. Defaults to 0.2. */
   crop?: number
+  /** Horizontal fill multiplier for the wordmark. Defaults to 1.02. */
+  wordmarkScale?: number
+  /** Vertical scale multiplier for the wordmark without changing width. Defaults to 1. */
+  wordmarkScaleY?: number
   /** Print grain over everything, 0–1. Defaults to 0.5. */
   grain?: number
   /** Pointer and click response. Defaults to true. */
@@ -190,6 +194,8 @@ export default function HalftoneWordmarkFooter({
   dotGap = 6,
   radius = 80,
   crop = 0.2,
+  wordmarkScale = 1.02,
+  wordmarkScaleY = 1,
   grain = 0.5,
   interactive = true,
   fontFamily = SANS_STACK,
@@ -201,11 +207,11 @@ export default function HalftoneWordmarkFooter({
   const colors = { ...(PRESETS[preset] || PRESETS.night), ...(palette || {}) }
   const rootRef = React.useRef(null as HTMLElement | null)
   const canvasRef = React.useRef(null as HTMLCanvasElement | null)
-  const opts = React.useRef({ colors, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, wordmark })
+  const opts = React.useRef({ colors, dotGap, radius, crop, wordmarkScale, wordmarkScaleY, grain, interactive, fontFamily, fontWeight, wordmark })
   React.useEffect(() => {
-    opts.current = { colors, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight, wordmark }
+    opts.current = { colors, dotGap, radius, crop, wordmarkScale, wordmarkScaleY, grain, interactive, fontFamily, fontWeight, wordmark }
   })
-  const key = [wordmark, dotGap, crop, grain, fontFamily, fontWeight, colors.background, colors.ink, colors.warm].join("|")
+  const key = [wordmark, dotGap, crop, wordmarkScale, wordmarkScaleY, grain, fontFamily, fontWeight, colors.background, colors.ink, colors.warm].join("|")
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -249,14 +255,18 @@ export default function HalftoneWordmarkFooter({
       const face = o.fontWeight + " 100px " + o.fontFamily
       m.font = face
       const word = o.wordmark || " "
-      const fit = hwfFitSize(m.measureText(word).width, w * 1.02)
+      const fit = hwfFitSize(m.measureText(word).width, w * o.wordmarkScale)
       m.font = o.fontWeight + " " + fit + "px " + o.fontFamily
       const box = m.measureText(word)
       const cap = box.actualBoundingBoxAscent || fit * 0.72
       const c = Math.max(0, Math.min(0.6, o.crop))
+      const sy = Math.max(0.5, o.wordmarkScaleY)
+      m.save()
+      m.scale(1, sy)
       m.fillStyle = "#000"
       m.textBaseline = "alphabetic"
-      m.fillText(word, (w - box.width) / 2, h + cap * c)
+      m.fillText(word, (w - box.width) / 2, h / sy + cap * c)
+      m.restore()
       const img = m.getImageData(0, 0, w, h).data
 
       const gap = Math.max(3, o.dotGap)

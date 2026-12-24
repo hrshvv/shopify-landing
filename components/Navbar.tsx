@@ -38,7 +38,7 @@ export function Navbar() {
             <rect x="5" y="15.5" width="6" height="3" fill="#FFFFFF" />
           </svg>
           <span className="font-heading text-xl font-bold tracking-tight">
-            makemyshop
+            MakeMyShop
           </span>
         </a>
 
@@ -90,15 +90,15 @@ export function Navbar() {
             href="#login"
             className="group relative inline-block text-[15px] font-medium text-[#18181B]"
           >
-            <span className="relative z-10 block bg-[#F4F4F5] px-4.5 py-2.5 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:bg-[#E6EBE6]">
+            <span className="relative z-10 block bg-[#F4F4F5] px-4.5 py-2.5 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:bg-[#00A854] group-hover:text-[#0A0A0A]">
               Log in
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 -left-1.25 h-full w-1.25 origin-top-right -skew-y-45 bg-[#DCE2DC] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+                className="pointer-events-none absolute top-0 -left-1.25 h-full w-1.25 origin-top-right -skew-y-45 bg-[#008C46] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-1.25 left-0 h-1.25 w-full origin-top-left -skew-x-45 bg-[#C5CEC5] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
+                className="pointer-events-none absolute -bottom-1.25 left-0 h-1.25 w-full origin-top-left -skew-x-45 bg-[#007339] opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
               />
             </span>
           </a>

@@ -42,7 +42,7 @@ export function StepList({
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center font-mono text-xs font-semibold transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isActive
-                      ? "scale-105 bg-[#0A0A0A] text-white"
+                      ? "scale-105 bg-[#00A854] text-[#0A0A0A]"
                       : "bg-zinc-500 text-white"
                   }`}
                 >

@@ -39,7 +39,7 @@ export function Footer() {
   return (
     <div className="w-full bg-white px-4 sm:px-5 lg:px-6">
       <HalftoneWordmarkFooter
-        wordmark="makemyshop"
+        wordmark="MakeMyShop"
         label="MakeMyShop"
         meta="©2026 · Shopify Storefronts in React"
         columns={MAKEMYSHOP_COLUMNS}
@@ -50,7 +50,8 @@ export function Footer() {
           warm: "#00B85C",
         }}
         grain={0.18}
-        height="480px"
+        wordmarkScaleY={1.25}
+        height="410px"
       />
     </div>
   );
